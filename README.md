@@ -8,7 +8,7 @@ made for `//pub/svc/inventory/odoo` in the public index:
 * **`:purchasing`** is the vendors Odoo knows, at the prices it has for them. An order is a
   purchase order in Odoo, left for you to review and send.
 
-Both are one script, `odoo.py`, over [Odoo's API](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html). They need PartCAD 0.10.148 or
+Both are one script, `odoo.py`, over [Odoo's API](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html). They need PartCAD 0.10.149 or
 newer.
 
 ## Setting it up
