@@ -1,0 +1,130 @@
+# PartCAD package: Odoo, as two suppliers.
+#
+# Published as //pub/svc/inventory/odoo. 'stock' is what Odoo has on the shelf:
+# a part comes from there when enough of it is there and free. 'purchasing' is
+# the vendors Odoo buys from, at the prices it has for them, and an order is a
+# purchase order in Odoo. Both are one script, odoo.py, told apart by 'role',
+# asking Odoo's API with credentials of the user's own. What they answer PartCAD
+# is worked out by PartCAD's toolkit for inventory systems, 'partcad_inventory'.
+# See the README.
+name: //pub/svc/inventory/odoo
+
+desc: |
+  Odoo as a supplier: parts already on your shelves are found there first,
+  counted as free or at the cost Odoo has for them, and reserved, as a delivery to pick and validate in Odoo
+  when you order; and what is not on them is quoted at your vendors' prices in
+  Odoo, and ordered as a purchase order there.
+url: https://www.odoo.com/app/inventory
+
+# The first PartCAD with 'partcad_inventory', which this is built on.
+partcad: ">=0.10.148"
+
+manufacturable: false
+
+docs:
+  name: Odoo for PartCAD
+  usage: |
+    ```shell
+    pc login //pub/svc/inventory/odoo:stock
+    pc supply find --provider //pub/svc/inventory/odoo:stock :my-part#10
+    pc supply quote --provider //pub/svc/inventory/odoo:purchasing :my-part#10
+    ```
+
+suppliers:
+  stock:
+  purchasing:
+
+providers:
+  stock:
+    type: store
+    path: odoo.py
+    desc: What Odoo has in stock. Has a part only when enough of it is there and free.
+    parameters:
+      role:
+        type: string
+        enum: [stock]
+        default: stock
+        desc: Which of the two suppliers this is. Leave it as it is.
+      url:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The address of your Odoo, such as https://example.odoo.com. Set by 'pc login', or ODOO_URL.
+      api_key:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          An API key of your Odoo user. Set by 'pc login', or ODOO_API_KEY. Never set it in a package.
+      username:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          Odoo 17 and 18 only: the login name of that user. Set by 'pc login', or ODOO_USERNAME.
+      database:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The name of the database: for Odoo 17 and 18, and where one address serves several. Set by
+          'pc login', or ODOO_DATABASE.
+      location:
+        type: string
+        default: ""
+        desc: >-
+          Take from here alone: a stock location, by its name or its full one ('WH/Stock/Shelf 1'), and what is inside it. Anywhere
+          unless said.
+      useCost:
+        type: bool
+        default: false
+        desc: >-
+          Count what is taken at the cost Odoo has for it, rather than as free
+          (0.00). A part Odoo has no cost for has no price then.
+      currency:
+        type: string
+        default: ""
+        desc: What to say 0.00 in, such as EUR. Your own currency unless said.
+
+  purchasing:
+    type: store
+    path: odoo.py
+    desc: The vendors Odoo knows, at the prices it has for them. An order is a purchase order in Odoo.
+    parameters:
+      role:
+        type: string
+        enum: [purchasing]
+        default: purchasing
+        desc: Which of the two suppliers this is. Leave it as it is.
+      url:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The address of your Odoo, such as https://example.odoo.com. Set by 'pc login', or ODOO_URL.
+      api_key:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          An API key of your Odoo user. Set by 'pc login', or ODOO_API_KEY. Never set it in a package.
+      username:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          Odoo 17 and 18 only: the login name of that user. Set by 'pc login', or ODOO_USERNAME.
+      database:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The name of the database: for Odoo 17 and 18, and where one address serves several. Set by
+          'pc login', or ODOO_DATABASE.
+      placeOrders:
+        type: bool
+        default: false
+        desc: >-
+          Place the purchase orders 'pc supply order' makes. Left as drafts, for
+          you to review and send, unless said.
