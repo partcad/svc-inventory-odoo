@@ -259,6 +259,24 @@ def test_avail(ask, odoo, stock, vendor, sku, count, available):
     assert said["available"] is available, said
 
 
+@pytest.mark.usefixtures("pieces")
+@pytest.mark.parametrize(
+    "vendor, sku, count, there",
+    [
+        ("mcmaster", "91290A113", 71, 70),  # 75 there, 5 of them reserved
+        ("mcmaster", "91290A113", 70, 70),  # enough
+        ("odoo", "91290A113", 1, 0),  # not Odoo's reference for it
+        ("odoo", "SCALE", 1, 0),  # which one to take is for a person to say
+    ],
+)
+def test_too_few_are_said_how_many_there_are(ask, odoo, stock, cart, vendor, sku, count, there):
+    said = ask("avail", stock, vendor=vendor, sku=sku, count=count)
+    assert (said["available"], said["pieces"]) == (count <= there, there), said
+    if there:
+        # And those can be had: the rest is the next supplier's.
+        assert ask("quote", stock, cart=cart((vendor, sku, there, 1)))["price"] == 0
+
+
 def test_a_location_holds_what_is_inside_it(ask, odoo, stock):
     here = dict(stock, location="Garage")
     assert ask("avail", here, vendor="odoo", sku="SCR-M3-8", count=40)["available"]

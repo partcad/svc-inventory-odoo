@@ -1,7 +1,7 @@
 # PartCAD package: Odoo, as two suppliers.
 #
 # Published as //pub/svc/inventory/odoo. 'stock' is what Odoo has on the shelf:
-# a part comes from there when enough of it is there and free. 'purchasing' is
+# parts come from there first, as many as are there and free. 'purchasing' is
 # the vendors Odoo buys from, at the prices it has for them, and an order is a
 # purchase order in Odoo. Both are one script, odoo.py, told apart by 'role',
 # asking Odoo's API with credentials of the user's own. What they answer PartCAD
@@ -38,7 +38,7 @@ providers:
   stock:
     type: store
     path: odoo.py
-    desc: What Odoo has in stock. Has a part only when enough of it is there and free.
+    desc: What Odoo has in stock. Supplies as many as are there and free; the rest is bought.
     parameters:
       role:
         type: string
