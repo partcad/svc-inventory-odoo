@@ -156,6 +156,10 @@ class Odoo(i.Inventory):
     def page(self, model, id):
         return "%s/web#id=%d&model=%s&view_type=form" % (self.base, id, model)
 
+    def home(self):
+        """Odoo's own pages: the address itself can be the company's website. Nothing while there is no address."""
+        return self.base and self.base + "/web"
+
     # -- which product it is --
 
     PRODUCT = ["default_code", "name", "uom_id", "standard_price", "cost_currency_id", "product_tmpl_id", "tracking"]
@@ -443,5 +447,5 @@ class Odoo(i.Inventory):
 
 
 # Last, so that everything above is defined when PartCAD runs this.
-if __name__ in ("login", "avail", "quote", "caps", "order"):
+if __name__ in ("login", "avail", "quote", "caps", "order", "open"):
     output = i.serve(Odoo)

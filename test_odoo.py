@@ -358,6 +358,24 @@ def test_everything_is_the_users_own_companys(ask, odoo, stock):
     assert odoo.contexts and all(context["allowed_company_ids"] == [1] for context in odoo.contexts)
 
 
+def test_open(opened, odoo, stock, buy, system):
+    for parameters in (stock, buy):
+        assert opened(parameters) == {"url": URL + "/web"}
+    assert system.asked == []  # nobody has to be asked for that
+    assert opened(stock, vendor="mcmaster", sku="91290A113") == {
+        "url": URL + "/web#id=1&model=product.product&view_type=form",
+        "message": "mcmaster 91290A113 is SCR-M3-8 in Odoo",
+    }
+    said = opened(stock, vendor="mcmaster", sku="nope")
+    assert said["url"] == URL + "/web" and "nope" in said["message"]
+
+
+def test_open_wants_an_address_for_the_whole_and_a_key_for_a_product(opened, odoo, stock):
+    assert opened(dict(stock, api_key="")) == {"url": URL + "/web"}
+    assert "pc login" in opened(dict(stock, api_key=""), vendor="odoo", sku="SCR-M3-8")["login"]
+    assert "pc login" in opened(dict(stock, url=""))["login"]
+
+
 @pytest.mark.parametrize("version", ["19"], indirect=True)
 def test_who_asks_odoo_19(ask, odoo, stock, system):
     ask("avail", dict(stock, database="acme"), vendor="odoo", sku="SCR-M3-8", count=1)

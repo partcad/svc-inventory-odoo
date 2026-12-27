@@ -69,6 +69,14 @@ manufacturer as a vendor, or by its Internal Reference with `odoo` as the vendor
 ordered once: what it made is looked for by its marker, and a second order of the same quote is
 refused.
 
+```shell
+pc supply open -p odoo:stock :my-robot
+```
+
+opens the product in Odoo, in the browser `pc login` uses. **Find in...** on a part in PartCAD's
+editor extension does the same. Without a part, or with one Odoo does not have, Odoo's first page
+opens. This needs a PartCAD that has `pc supply open`.
+
 ## Settings
 
 Enrich a provider in your package, and list that one among its suppliers:
@@ -112,8 +120,8 @@ the provider, the one `pc login` said.
 ## What it was checked against
 
 Run by hand against Odoo 19 Community, over its JSON-2 API, and Odoo 18 Community, over the RPC
-API before it, for everything in this README. Not run against Odoo 17, which has the API of 18,
-nor against odoo.com.
+API before it, for everything in this README but `pc supply open`. Not run against
+Odoo 17, which has the API of 18, nor against odoo.com.
 
 ## Tests
 
