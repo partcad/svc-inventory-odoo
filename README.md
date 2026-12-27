@@ -74,7 +74,7 @@ pc supply open -p odoo:stock :my-robot
 
 opens the product in Odoo, in the browser `pc login` uses. **Find in...** on a part in PartCAD's
 editor extension does the same. Without a part, or with one Odoo does not have, Odoo's first page
-opens. This needs a PartCAD newer than 0.10.152.
+opens. This needs a PartCAD that has `pc supply open`.
 
 ## Settings
 
